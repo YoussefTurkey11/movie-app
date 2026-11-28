@@ -1,0 +1,46 @@
+import { useEffect, useState } from "react";
+import { useParams } from "react-router";
+import Loading from "../components/shared/Loading";
+
+const MovieDetails = () => {
+  const { id } = useParams();
+
+  const [movie, setMovie] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchMovie() {
+      try {
+        const res = await fetch(`${import.meta.env.VITE_API_URL}/movie/${id}`, {
+          headers: { accept: "application/json" },
+        });
+        if (!res.ok) {
+          throw new Error(`HTTP Error: ${res.status}`);
+        }
+        const data = await res.json();
+        setMovie(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchMovie();
+  }, [id]);
+
+  if (loading) return <Loading />;
+  if (error) return <div>Error: {error}</div>;
+
+  return (
+    <main className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold mb-4">{movie.title}</h1>
+      <p className="text-gray-600 mb-4">{movie.overview}</p>
+      <p className="text-gray-600 mb-4">Release Date: {movie.release_date}</p>
+      <p className="text-gray-600 mb-4">Rating: {movie.vote_average}</p>
+    </main>
+  );
+};
+
+export default MovieDetails;
