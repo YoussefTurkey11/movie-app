@@ -13,7 +13,10 @@ const MovieDetails = () => {
     async function fetchMovie() {
       try {
         const res = await fetch(`${import.meta.env.VITE_API_URL}/movie/${id}`, {
-          headers: { accept: "application/json" },
+          headers: {
+            Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+            accept: "application/json",
+          },
         });
         if (!res.ok) {
           throw new Error(`HTTP Error: ${res.status}`);
@@ -35,6 +38,11 @@ const MovieDetails = () => {
 
   return (
     <main className="container mx-auto px-4 py-8">
+      <img
+        src={`https://image.tmdb.org/t/p/w500${movie.poster_path}`}
+        alt={movie.title}
+        className="mb-4"
+      />
       <h1 className="text-3xl font-bold mb-4">{movie.title}</h1>
       <p className="text-gray-600 mb-4">{movie.overview}</p>
       <p className="text-gray-600 mb-4">Release Date: {movie.release_date}</p>

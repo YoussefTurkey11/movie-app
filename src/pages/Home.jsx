@@ -13,7 +13,10 @@ const Home = () => {
         const res = await fetch(
           `${import.meta.env.VITE_API_URL}/movie/popular`,
           {
-            headers: { accept: "application/json" },
+            headers: {
+              Authorization: `Bearer ${import.meta.env.VITE_TMDB_TOKEN}`,
+              accept: "application/json",
+            },
           },
         );
         if (!res.ok) {
